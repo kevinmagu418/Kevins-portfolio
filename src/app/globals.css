@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* ============ LIGHT THEME ============ */
+:root {
+  --background: #ffffff;
+  --foreground: #151515;
+  --secondary: #5e5873;
+  --border: #e0d8f5;
+  --button: #311B92; /* Deep Purple */
+  --button-hover: #4b2bb0; /* Slightly lighter hover */
+  --gradient: linear-gradient(90deg, #311B92, #6a4dc2, #8e63f0);
+}
+
+/* ============ DARK THEME ============ */
+.dark {
+  --background: #0d0a1a; /* Dark with purple undertone */
+  --foreground: #f0f0f5;
+  --secondary: #c3bcdf;
+  --border: #231b35;
+  --button: #8e63f0; /* Vibrant purple */
+  --button-hover: #b99cff;
+  --gradient: linear-gradient(90deg, #8e63f0, #6a4dc2, #311B92);
+}
+
+/* ============ GLOBAL STYLES ============ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+.btn {
+  background: var(--button);
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--button-hover);
+}
