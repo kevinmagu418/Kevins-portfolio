@@ -1,35 +1,29 @@
 'use client';
-import IconButton from '@mui/material/IconButton';
+
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
-import Tooltip from '@mui/material/Tooltip';
 import { useTheme } from '@/contexts/ThemeContext';
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`;
 
   return (
-    <Tooltip title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} arrow>
-      <IconButton
-        onClick={toggleTheme}
-        aria-label="Toggle theme"
-        sx={{
-          position: 'fixed',
-          bottom: 24,
-          right: 24,
-          zIndex: 1000,
-          width: 48,
-          height: 48,
-          backgroundColor: 'var(--button)',
-          color: '#fff',
-          '&:hover': {
-            backgroundColor: 'var(--button-hover)',
-          },
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-        }}
-      >
-        {theme === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
-      </IconButton>
-    </Tooltip>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className="fixed bottom-6 right-6 z-[1000] w-12 h-12 rounded-full flex items-center justify-center bg-[var(--button)] hover:bg-[var(--button-hover)] text-white shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition-colors"
+    >
+      {/* CSS decides which icon shows, so it's correct on first paint */}
+      {/* (wrapped in spans because MUI's own display style overrides `hidden`) */}
+      <span className="hidden dark:flex">
+        <LightModeIcon />
+      </span>
+      <span className="flex dark:hidden">
+        <DarkModeIcon />
+      </span>
+    </button>
   );
 }

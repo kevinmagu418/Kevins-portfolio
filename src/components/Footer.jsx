@@ -1,13 +1,11 @@
-'use client';
-
-import { useTheme } from '@/contexts/ThemeContext';
 import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import GitHubIcon from '@mui/icons-material/GitHub';
 import CopyrightIcon from '@mui/icons-material/Copyright';
 
 export default function Footer() {
-  const { theme } = useTheme();
   const year = new Date().getFullYear();
 
   return (
@@ -41,8 +39,30 @@ export default function Footer() {
             </a>
           </div>
           <div className="flex items-center gap-2">
+            <LinkedInIcon fontSize="small" />
+            <a
+              href="https://www.linkedin.com/in/kevin-kiragu-b1b8292b8/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--button)] transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
+            <GitHubIcon fontSize="small" />
+            <a
+              href="https://github.com/kevinmagu418"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--button)] transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+          <div className="flex items-center gap-2">
             <LocationOnIcon fontSize="small" />
-            <span>Nakuru, Kenya</span>
+            <span>Nairobi, Kenya</span>
           </div>
         </div>
 

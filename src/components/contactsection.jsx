@@ -1,10 +1,13 @@
 'use client';
 
+import HandshakeIcon from '@mui/icons-material/Handshake';
+import SectionHeading from './SectionHeading';
+
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import PhoneIcon from '@mui/icons-material/Phone';
-import { useTheme } from '@/contexts/ThemeContext';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
 const textVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -21,7 +24,7 @@ const cards = [
     icon: <Icon icon="logos:google-gmail" width={28} />,
     text: 'kevomagunas439@gmail.com',
     link: 'mailto:kevomagunas439@gmail.com',
-    description: 'Shoot me an email — I usually reply within 24 hours.',
+    description: 'Send me an email. I usually reply within 24 hours.',
   },
   {
     title: 'Call Me',
@@ -38,6 +41,13 @@ const cards = [
     description: 'Check out my open source work and side projects.',
   },
   {
+    title: 'LinkedIn',
+    icon: <LinkedInIcon />,
+    text: 'linkedin.com/in/kevin-kiragu',
+    link: 'https://www.linkedin.com/in/kevin-kiragu-b1b8292b8/',
+    description: 'Connect with me professionally and see my experience.',
+  },
+  {
     title: 'Chat on WhatsApp',
     icon: <Icon icon="logos:whatsapp-icon" width={28} />,
     text: 'WhatsApp Me',
@@ -47,44 +57,29 @@ const cards = [
 ];
 
 export default function ContactSection() {
-  const { theme } = useTheme();
-
   return (
     <section
       id="contactme"
-      className="min-h-[80vh] px-6 py-20 flex flex-col items-center justify-center text-center gap-10"
-      style={{ scrollMarginTop: '100px' }}
+      className="min-h-[80vh] px-6 py-20 flex flex-col items-center justify-center"
     >
-      <motion.h2
-        className="text-3xl md:text-4xl font-bold"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={textVariants}
-        custom={0}
-      >
-        🤝 Let’s Collaborate
-      </motion.h2>
+      <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={textVariants} custom={0}>
+        <SectionHeading
+          icon={HandshakeIcon}
+          title="Let’s Collaborate"
+          intro="Got a project in mind? Need a developer, a collaborator, or just want to say hi? Let’s connect and create something impactful together."
+        />
+      </motion.div>
 
-      <motion.p
-        className="text-lg text-[var(--secondary)] max-w-2xl"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        variants={textVariants}
-        custom={1}
-      >
-        Got a project in mind? Need a developer, a collaborator, or just want to say hi? Let’s connect and create something impactful together.
-      </motion.p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-5xl mt-8">
-        {cards.map((card, i) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-5xl">
+        {cards.map((card, i) => {
+          // mailto:/tel: links hand off to the mail/phone app; only web links open a new tab
+          const isWeb = card.link.startsWith('http');
+          return (
           <motion.a
             key={card.title}
             href={card.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group border border-[var(--border)] bg-[var(--background)] rounded-2xl p-6 text-left hover:shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
+            {...(isWeb && { target: '_blank', rel: 'noopener noreferrer' })}
+            className="group sm:last:odd:col-span-2 border border-[var(--border)] bg-[var(--background)] rounded-2xl p-6 text-left hover:shadow-xl transition-all hover:scale-[1.02] cursor-pointer"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
@@ -93,12 +88,13 @@ export default function ContactSection() {
           >
             <div className="flex items-center gap-3 mb-2 text-[var(--button)]">
               {card.icon}
-              <h3 className="text-lg font-semibold">{card.title}</h3>
+              <h3 className="type-h3 !text-[var(--button)]">{card.title}</h3>
             </div>
-            <p className="text-sm text-[var(--foreground)]">{card.text}</p>
-            <p className="text-sm text-[var(--secondary)] mt-2">{card.description}</p>
+            <p className="type-small !text-[var(--foreground)]">{card.text}</p>
+            <p className="type-small mt-1.5">{card.description}</p>
           </motion.a>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

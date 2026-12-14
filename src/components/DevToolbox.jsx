@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from '@iconify/react';
+import SectionHeading from './SectionHeading';
 import BuildIcon from '@mui/icons-material/Build'; // or Construction, Terminal, etc.
 const toolbox = {
   Languages: [
@@ -14,31 +15,43 @@ const toolbox = {
   Frontend: [
     { name: 'React', icon: 'logos:react' },
     { name: 'Next.js', icon: 'logos:nextjs-icon' },
+    { name: 'React Native', icon: 'tabler:brand-react-native' },
+    { name: 'Expo', icon: 'simple-icons:expo' },
     { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
     { name: 'Material UI', icon: 'logos:material-ui' },
+    { name: 'shadcn/ui', icon: 'simple-icons:shadcnui' },
     { name: 'Framer Motion', icon: 'logos:framer' },
+    { name: 'GSAP', icon: 'logos:greensock-icon' },
   ],
   Backend: [
     { name: 'Node.js', icon: 'logos:nodejs-icon' },
     { name: 'Express.js', icon: 'simple-icons:express' },
+    { name: 'FastAPI', icon: 'logos:fastapi-icon' },
     { name: 'PostgreSQL', icon: 'logos:postgresql' },
     { name: 'MongoDB', icon: 'logos:mongodb-icon' },
+    { name: 'Supabase', icon: 'logos:supabase-icon' },
+    { name: 'Redis', icon: 'logos:redis' },
+    { name: 'BullMQ', icon: 'carbon:queued' },
     { name: 'Prisma', icon: 'logos:prisma' },
-    { name: 'JWT', icon: 'logos:jwt' },
+    { name: 'JWT', icon: 'simple-icons:jsonwebtokens' },
   ],
   AI_ML: [
-    { name: 'Scikit-learn', icon: 'logos:scikit-learn' },
-    { name: 'Pandas', icon: 'logos:pandas' },
+    { name: 'LangChain', icon: 'simple-icons:langchain' },
+    { name: 'Llama 3 (Groq)', icon: 'logos:meta-icon' },
+    { name: 'RAG Pipelines', icon: 'carbon:flow' },
+    { name: 'TensorFlow', icon: 'logos:tensorflow' },
+    { name: 'Scikit-learn', icon: 'simple-icons:scikitlearn' },
+    { name: 'Pandas', icon: 'simple-icons:pandas' },
     { name: 'OpenCV', icon: 'logos:opencv' },
-    { name: 'TensorFlow', icon: 'logos:tensorflow' }
-
   ],
   Tools: [
     { name: 'Git', icon: 'logos:git-icon' },
-    { name: 'GitHub', icon: 'logos:github-icon' },
-    { name: 'Vercel', icon: 'logos:vercel-icon' },
+    { name: 'GitHub', icon: 'simple-icons:github' },
+    { name: 'Playwright', icon: 'logos:playwright' },
+    { name: 'Docker', icon: 'logos:docker-icon' },
+    { name: 'Vercel', icon: 'simple-icons:vercel' },
+    { name: 'Render', icon: 'simple-icons:render' },
     { name: 'Postman', icon: 'logos:postman-icon' },
-    
   ],
   Softwares: [
     { name: 'VSCode', icon: 'logos:visual-studio-code' },
@@ -53,11 +66,8 @@ export default function DevToolbox() {
   const items = toolbox[activeTab];
 
   return (
-    <section id="devtoolbox" className="px-6 py-20 max-w-6xl mx-auto" style={{ scrollMarginTop: '100px' }}>
-       <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center flex items-center justify-center gap-2">
-  <BuildIcon fontSize="large" className="text-[var(--button)]" />
-  DevToolbox
-</h2>
+    <section id="devtoolbox" className="px-6 py-20 max-w-6xl mx-auto">
+      <SectionHeading icon={BuildIcon} title="DevToolbox" />
       {/* Tabs */}
       <div className="flex flex-wrap justify-center gap-3 mb-8">
         {Object.keys(toolbox).map((tab) => (
@@ -84,7 +94,7 @@ export default function DevToolbox() {
           exit={{ opacity: 0, y: -10 }}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 justify-items-center"
         >
-          {items.map((tool, i) => (
+          {items.map((tool) => (
             <motion.div
               key={tool.name}
               whileHover={{ scale: 1.1 }}

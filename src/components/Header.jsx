@@ -4,35 +4,43 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
+import { usePathname, useRouter } from 'next/navigation';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
 const navLinks = [
   { href: '#welcome', label: 'Home' },
-  { href: '#showcase', label: 'Showcase' },
+  { href: '#whychooseme', label: 'About' },
+  { href: '#products', label: 'Products' },
+  { href: '#showcase', label: 'Projects' },
   { href: '#devtoolbox', label: 'DevToolbox' },
   { href: '#contactme', label: 'Contact' },
 ];
 
 export default function Header() {
-  const { theme } = useTheme();
-  const [activeSection, setActiveSection] = useState('');
+  const router = useRouter();
+  const pathname = usePathname();
+  const onHome = pathname === '/';
+  const [scrollSection, setActiveSection] = useState('');
+  // On a case-study page, highlight "Products"
+  const activeSection = onHome ? scrollSection : pathname.startsWith('/products') ? '#products' : '';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
-  // Smooth scroll to section
+  // Smooth scroll to section. The fixed-header offset comes from
+  // `scroll-padding-top` in globals.css, so there's no magic number here.
   const handleSmoothScroll = (e, href) => {
-  e.preventDefault();
-  const targetEl = document.querySelector(href);
-  const headerOffset = 70; // Adjust based on your header height
-  if (targetEl) {
-    const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
-    const offsetPosition = elementPosition - headerOffset;
-    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    e.preventDefault();
     setIsMobileMenuOpen(false);
-  }
-};
+    const targetEl = onHome ? document.querySelector(href) : null;
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', href);
+    } else {
+      // Not on the home page (e.g. a case study): go home, then to the section
+      router.push(`/${href}`);
+    }
+  };
 
 
   // Active section tracking
@@ -57,13 +65,13 @@ export default function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   // Lock scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : 'auto';
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     };
   }, [isMobileMenuOpen]);
 
@@ -84,16 +92,30 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-2 py-2 flex items-center justify-between backdrop-blur-md bg-[var(--background)] shadow-md">
+      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between backdrop-blur-md bg-[var(--background)] shadow-md">
         {/* Logo */}
-        <Link href="#welcome" className="flex items-center space-x-2">
+        <Link
+          href="#welcome"
+          onClick={(e) => handleSmoothScroll(e, '#welcome')}
+          aria-label="Magu.dev home"
+          className="flex items-center space-x-2 shrink-0"
+        >
           <motion.div whileHover={{ rotate: 360 }} transition={{ duration: 1, ease: 'linear' }}>
+            {/* Both logos are rendered; CSS shows the right one for the theme */}
             <Image
-              src={theme === 'dark' ? '/magudark_logo.png' : '/magulight_logo.png'}
+              src="/magudark_logo.png"
               alt="Magu.dev Logo"
-              width={120}
-              height={40}
-              className="w-[90px] sm:w-[120px] h-auto"
+              width={433}
+              height={577}
+              className="hidden dark:block h-16 sm:h-[88px] w-auto object-contain"
+              priority
+            />
+            <Image
+              src="/magulight_logo.png"
+              alt="Magu.dev Logo"
+              width={433}
+              height={577}
+              className="block dark:hidden h-16 sm:h-[88px] w-auto object-contain"
               priority
             />
           </motion.div>
@@ -108,7 +130,7 @@ export default function Header() {
               onClick={(e) => handleSmoothScroll(e, href)}
               className={`relative text-sm font-medium px-3 py-1 transition-colors ${
                 activeSection === href
-                  ? 'text-white'
+                  ? 'text-[var(--button)] font-semibold'
                   : 'text-[var(--foreground)] hover:text-[var(--button)]'
               }`}
             >
@@ -129,7 +151,7 @@ export default function Header() {
           href="https://github.com/kevinmagu418"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-block ml-4 px-4 py-2 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white text-sm font-medium shadow-lg hover:scale-105 transition-transform"
+          className="hidden lg:inline-block ml-4 px-4 py-2 rounded-full bg-gradient-to-tr from-purple-500 to-indigo-500 text-white text-sm font-medium shadow-lg hover:scale-105 transition-transform"
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.3 }}
         >
@@ -138,14 +160,13 @@ export default function Header() {
 
         {/* Mobile Toggle */}
         <button
+          type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden z-50"
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          className="md:hidden z-50 text-[var(--foreground)]"
         >
-          {isMobileMenuOpen ? (
-            <CloseIcon fontSize="medium" sx={{ color: theme === 'dark' ? '#fff' : '#000' }} />
-          ) : (
-            <MenuIcon fontSize="medium" sx={{ color: theme === 'dark' ? '#fff' : '#000' }} />
-          )}
+          {isMobileMenuOpen ? <CloseIcon fontSize="medium" /> : <MenuIcon fontSize="medium" />}
         </button>
       </header>
 
@@ -167,8 +188,13 @@ export default function Header() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             >
-              <button onClick={() => setIsMobileMenuOpen(false)} className="self-end mb-4">
-                <CloseIcon sx={{ color: theme === 'dark' ? '#fff' : '#000' }} />
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="self-end mb-4 text-[var(--foreground)]"
+              >
+                <CloseIcon />
               </button>
 
               {navLinks.map(({ href, label }, index) => (

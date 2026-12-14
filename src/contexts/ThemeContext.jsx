@@ -7,32 +7,34 @@ const ThemeContext = createContext({
   toggleTheme: () => {},
 });
 
+// Runs in <head> before first paint so the correct theme class is on <html>
+// without blanking the page or flashing the wrong colours.
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('theme')==='light'?'light':'dark';var c=document.documentElement.classList;c.remove('light','dark');c.add(t);}catch(e){document.documentElement.classList.add('dark');}})();`;
+
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(null);
+  // Server and first client render both use 'dark'; the real value is synced
+  // from the class set by themeInitScript right after mount. Theme-dependent
+  // visuals use CSS `dark:` variants, so this never causes a visible flash.
+  const [theme, setTheme] = useState('dark');
 
-  // Load theme from localStorage or default to dark
   useEffect(() => {
-    const storedTheme = localStorage.getItem('theme');
-    const initialTheme = storedTheme === 'light' ? 'light' : 'dark';
-    setTheme(initialTheme);
+    setTheme(document.documentElement.classList.contains('light') ? 'light' : 'dark');
   }, []);
-  // Apply theme to <html> class and store in localStorage
-  useEffect(() => {
-    if (!theme) return;
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    const next = theme === 'light' ? 'dark' : 'light';
+    const cl = document.documentElement.classList;
+    cl.remove('light', 'dark');
+    cl.add(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    setTheme(next);
   };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-       {theme ? children : null} 
+      {children}
     </ThemeContext.Provider>
   );
 };

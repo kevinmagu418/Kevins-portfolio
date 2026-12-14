@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Make Tailwind's `dark:` variant follow the .dark class set by ThemeContext
+   (Tailwind v4 defaults to the OS prefers-color-scheme otherwise). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============ LIGHT THEME ============ */
 :root {
   --background: #ffffff;
@@ -9,6 +13,14 @@
   --button: #311B92; /* Deep Purple */
   --button-hover: #4b2bb0; /* Slightly lighter hover */
   --gradient: linear-gradient(90deg, #311B92, #6a4dc2, #8e63f0);
+  /* Height of the fixed header; used for anchor-scroll offsets */
+  --header-height: 5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 6.75rem;
+  }
 }
 
 /* ============ DARK THEME ============ */
@@ -20,17 +32,95 @@
   --button: #8e63f0; /* Vibrant purple */
   --button-hover: #b99cff;
   --gradient: linear-gradient(90deg, #8e63f0, #6a4dc2, #311B92);
+  color-scheme: dark;
 }
 
 /* ============ GLOBAL STYLES ============ */
 html {
   scroll-behavior: smooth;
+  /* Single source of truth for the fixed-header offset on #anchor jumps */
+  scroll-padding-top: var(--header-height);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+/* ============ TYPE SCALE ============
+   One scale for every section so headings, labels and body text stay
+   consistent. Use these instead of ad-hoc text-* sizes. */
+.type-eyebrow {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--button);
+}
+.type-meta {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+.type-h1 {
+  font-size: 1.75rem; /* 28px */
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.type-h2 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+.type-h3 {
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+.type-h3-lg {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+.type-lead {
+  font-size: 1rem; /* 16px */
+  line-height: 1.65;
+  color: var(--foreground);
+}
+.type-body {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.7;
+  color: var(--secondary);
+}
+.type-small {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+@media (min-width: 640px) {
+  .type-h1 { font-size: 2rem; } /* 32px */
+  .type-h2 { font-size: 1.75rem; } /* 28px */
+  .type-h3-lg { font-size: 1.375rem; } /* 22px */
+  .type-lead { font-size: 1.0625rem; } /* 17px */
+}
+@media (min-width: 1024px) {
+  .type-h1 { font-size: 2.25rem; } /* 36px */
+  .type-h2 { font-size: 2rem; } /* 32px */
+  .type-h3-lg { font-size: 1.5rem; } /* 24px */
 }
 
 .btn {
